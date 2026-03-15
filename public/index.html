@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">💪</span>
+        <span class="logo-text">WorkoutTracker</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-page="workouts">Workouts</a></li>
+        <li><a href="#" class="nav-link" data-page="log">Log Workout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main">
+      <!-- Dashboard Page -->
+      <section id="page-dashboard" class="page active">
+        <header class="page-header">
+          <h1>Dashboard</h1>
+          <p class="subtitle">Your fitness at a glance</p>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-total-workouts">—</div>
+            <div class="stat-label">Total Workouts</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-total-exercises">—</div>
+            <div class="stat-label">Exercises Logged</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-total-volume">—</div>
+            <div class="stat-label">Total Volume (lbs)</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <h2 class="card-title">Recent Workouts</h2>
+            <ul id="recent-workouts" class="item-list"></ul>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Top Exercises</h2>
+            <ul id="top-exercises" class="item-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workouts List Page -->
+      <section id="page-workouts" class="page">
+        <header class="page-header">
+          <h1>Workouts</h1>
+          <button class="btn btn-primary" onclick="App.showPage('log')">+ Log Workout</button>
+        </header>
+        <div id="workouts-list" class="workouts-list"></div>
+      </section>
+
+      <!-- Log Workout Page -->
+      <section id="page-log" class="page">
+        <header class="page-header">
+          <h1 id="log-page-title">Log Workout</h1>
+        </header>
+
+        <form id="workout-form" class="card form-card">
+          <input type="hidden" id="edit-workout-id" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="workout-name">Workout Name</label>
+              <input type="text" id="workout-name" placeholder="e.g. Upper Body, Leg Day…" required />
+            </div>
+            <div class="form-group">
+              <label for="workout-date">Date</label>
+              <input type="date" id="workout-date" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="workout-notes">Notes (optional)</label>
+            <textarea id="workout-notes" rows="2" placeholder="How did it go?"></textarea>
+          </div>
+
+          <!-- Exercises -->
+          <div class="exercises-section">
+            <div class="exercises-header">
+              <h2>Exercises</h2>
+              <button type="button" class="btn btn-secondary" id="add-exercise-btn">+ Add Exercise</button>
+            </div>
+            <div id="exercises-container"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" onclick="App.showPage('workouts')">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-btn">Save Workout</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Workout Detail Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <button class="modal-close" onclick="App.closeModal()">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
